@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+	.app-canvas {
+		background-color: #f8fafc;
+		background-image: linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+		background-size: 28px 28px;
+	}
+
+	.student-canvas {
+		background-color: #f8fafc;
+		background-image: radial-gradient(circle at top right, rgba(99, 102, 241, 0.14), transparent 28rem), linear-gradient(135deg, rgba(255, 255, 255, 0.48), transparent 55%);
+	}
+
+	.app-canvas .bg-white,
+	.student-canvas .bg-white {
+		background-color: rgba(255, 255, 255, 0.62) !important;
+		border-color: rgba(148, 163, 184, 0.3) !important;
+		backdrop-filter: blur(18px);
+		-webkit-backdrop-filter: blur(18px);
+	}
+
+	.app-canvas input,
+	.student-canvas input {
+		background-color: rgba(255, 255, 255, 0.52);
+		border-color: rgba(148, 163, 184, 0.42);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+	}
+
+	.soft-panel {
+		box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+	}
+
+	.page-enter {
+		animation: page-enter 420ms ease-out both;
+	}
+
+	.stagger-item {
+		animation: content-rise 450ms ease-out both;
+	}
+
+	.stagger-item:nth-child(2) { animation-delay: 50ms; }
+	.stagger-item:nth-child(3) { animation-delay: 100ms; }
+	.stagger-item:nth-child(4) { animation-delay: 150ms; }
+	.stagger-item:nth-child(5) { animation-delay: 200ms; }
+	.stagger-item:nth-child(6) { animation-delay: 250ms; }
+}
+
+@keyframes page-enter {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes content-rise {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}

@@ -1,0 +1,17 @@
+node_modules/
+**/node_modules/
+client/dist/
+server/data/
+.venv/
+**/.venv/
+/lo-profile*/
+/localappdata*/
+/report-render*/
+/template-reference-render/
+/tmp*/
+/template-style-evidence.json
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
